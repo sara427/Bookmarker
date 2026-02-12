@@ -4,44 +4,72 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Assignment-8 JS">
-    <meta name="keywords" content="">
-    <meta name="author" content="">
+    <link rel="icon" type="image/x-icon" href="./assets/img/bookmark.ico">
+    <meta name="description" content="">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bree+Serif&family=PT+Sans+Caption:wght@400;700&family=Pacifico&family=Righteous&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="./assets/css/icomoon.css">
     <link rel="stylesheet" href="./assets/css/bootstrap.min.css">
     <link rel="stylesheet" href="./assets/css/style.css">
 
-    <title>Assignment-08 JS</title>
+    <title>Bookmarker</title>
 </head>
 
-<body>
+<body class="py-3 min-vh-100">
     <main>
-        <section id="quoteSection" class="min-vh-100 bg-section">
-            <div class="container  py-4">
-                <h1 class="text-center display-3 text-light ">Quote of the Day</h1>
-                <p class="text-center text-primary fw-lighter display-6 ">Press the button below to recieve a random
-                    quote!</p>
-                <article class="row justify-content-center align-items-center mt-2">
-                    <div class="col col-lg-10 col-xl-8">
-                        <button id="quote_btn" class="btn btn-outline-primary d-block mx-auto my-3 text-uppercase">new
-                            quote</button>
-                        <div
-                            class="inner d-flex flex-column justify-content-around align-items-center   py-4 px-2 mb-3 rounded">
-                            <figure class="mb-0">
-                                <img id="avater" class="quote-avater" src="assets/img/avater-default.png"
-                                    alt="author avater personal image">
-                            </figure>
-                            <div class=" text-center mt-3 quote-content ">
-                                <p id="quote" class="quote-text mb-0 fs-5 fw-semibold text-light ">Lorem ipsum dolor
-                                    sit amet.</p>
-                                <p id="author" class="quote-author mb-0 fst-italic text-warning ">Lorem, ipsum.</p>
-                            </div>
-                        </div>
+        <header>
+            <div class="container mt-1 ">
+                <h1 class="title mx-auto position-relative w-fit-content">Bookmarker</h1>
+                <div
+                    class="bookmark-body shadow needs-validation overflow-hidden d-flex flex-column justify-content-center align-items-center gap-4 px-4 py-5 mt-5 ">
+                    <h2 class="sub-title fw-bolder mb-2 ">
+                        <i class="icon-bookmark align-middle"></i>
+                        your favorite sites
+                        <i class="icon-bookmark align-middle"></i>
+                    </h2>
+                    <div class="site-name w-100 d-flex flex-column justify-content-center ">
+                        <label for="bookmarkName" class="pb-2 fs-6  fw-semibold">
+                            <i class="icon-book-reference pe-2"></i>
+                            Site Name</label>
+                        <input id="bookmarkName" type="text" placeholder="Bookmark Name" class="form-control"
+                            required />
                     </div>
-                </article>
+                    <div class="site-url w-100 d-flex flex-column justify-content-center">
+                        <label for="bookmarkURL" class="pb-2  fs-6 fw-semibold">
+                            <i class="icon-link pe-2"></i>Site URL</label>
+                        <input id="bookmarkURL" type="url" placeholder="Website URL" class="form-control" required />
+                    </div>
+                    <button id="submitBtn" type="submit"
+                        class="btn btn-submit text-capitalize fw-semibold px-5">Submit</button>
+                </div>
+            </div>
+        </header>
+        <section id="tableSection" class="mt-4 py-4">
+            <div class="container">
+                <input id="searchInput" class="form-control w-100 mb-3" type="search" placeholder="Search"
+                    aria-label="Search">
+                <div class="table-responsive">
+                    <table class="table text-center ">
+                        <thead class="table- table-active">
+                            <tr>
+                                <th scope="col" class="py-2 ">Index</th>
+                                <th scope="col" class="py-2 ">Website</th>
+                                <th scope="col" class="py-2 ">Visit</th>
+                                <th scope="col" class="py-2 ">Delete</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tableContent"></tbody>
+                    </table>
+                </div>
             </div>
         </section>
     </main>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="./assets/js/bootstrap.bundle.min.js"></script>
-    <script src="./assets/js/main.js"></script>
+    <script src="assets/js/main.js"></script>
 </body>
+
 </html>
